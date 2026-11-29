@@ -1,0 +1,12 @@
+CREATE TABLE Playlist (
+    idPlaylist INT PRIMARY KEY AUTO_INCREMENT,
+    nomPlaylist VARCHAR(100) NOT NULL
+);
+
+CREATE TABLE Piste (
+    idPiste INT PRIMARY KEY AUTO_INCREMENT,
+    titre VARCHAR(100) NOT NULL,
+    artiste VARCHAR(100) NOT NULL,
+    idPlaylist INT NOT NULL,
+    FOREIGN KEY (idPlaylist) REFERENCES Playlist(idPlaylist) ON DELETE CASCADE
+);
